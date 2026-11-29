@@ -1235,12 +1235,15 @@ h2::after {
 
 .gallery-section .gallery-grid {
   margin-top: 28px;
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
 }
 
 /* 作品が1枚だけのときも中央に置く */
 .gallery-grid .work-card {
-  width: 100%;
+  flex: 1 1 280px;
   max-width: 380px;
   animation: galleryFadeUp 0.32s ease both;
 }
