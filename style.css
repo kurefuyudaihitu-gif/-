@@ -880,3 +880,213 @@ h2::after {
     flex-basis: 84vw;
   }
 }
+
+/* ============================================================
+   2026-11-30 追加
+   - 自己紹介の下「お客様へのお知らせ」
+   - 新メニュー「文章の添削・手直し」
+   ============================================================ */
+
+/* お客様へのお知らせ：和紙の台紙に金茶の細い罫線 */
+.hero-notice {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 26px auto 0;
+  padding: 20px 24px 22px;
+  background-color: var(--washi-pale);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 160px 160px;
+  border: 1px solid var(--washi-edge);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    var(--shadow);
+  text-align: center;
+}
+
+.hero-notice::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(169, 139, 86, 0.38);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.hero-notice h2 {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.hero-notice h2::after {
+  width: 26px;
+  margin-top: 9px;
+  opacity: 0.5;
+}
+
+.notice-list {
+  position: relative;
+  z-index: 1;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+.notice-list li + li {
+  margin-top: 4px;
+}
+
+.notice-list li::before {
+  content: "・";
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------
+   文章の添削・手直し
+   ------------------------------------------------------------ */
+.proof-section {
+  padding: 44px 0 60px;
+  border-top: 1px solid var(--washi-edge);
+  background: linear-gradient(180deg, rgba(252, 249, 242, 0.34) 0%, rgba(252, 249, 242, 0) 55%);
+  text-align: center;
+}
+
+.proof-lead {
+  margin: 16px 0 0;
+  font-family: "Shippori Mincho", serif;
+  font-size: 16px;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.proof-lead-sub {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.9;
+  text-align: center;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+.proof-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  width: min(100%, 640px);
+  margin: 28px auto 0;
+}
+
+.price-card {
+  background-color: var(--washi-pale);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 160px 160px;
+  border: 1px solid var(--washi-edge);
+  border-radius: var(--radius);
+  padding: 20px 18px 18px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    var(--shadow);
+  text-align: center;
+}
+
+.price-card h3 {
+  margin: 0 0 12px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.price-card h3::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin: 8px auto 0;
+  background: linear-gradient(90deg, rgba(180, 62, 51, 0), var(--accent), rgba(180, 62, 51, 0));
+  opacity: 0.6;
+}
+
+.price-rows {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 22px;
+  row-gap: 6px;
+  font-size: 13.5px;
+}
+
+.price-range {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.price-amount {
+  font-family: "Shippori Mincho", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+/* 1〜3の流れ（ご依頼の流れと同じカードを使い、番号だけ小さく上に） */
+.proof-flow {
+  list-style: none;
+  margin-top: 26px;
+  padding: 0;
+}
+
+.proof-flow .step-card p {
+  margin-top: 6px;
+}
+
+.proof-cta {
+  margin-top: 30px;
+}
+
+@media (max-width: 760px) {
+  .hero-notice {
+    margin-top: 20px;
+    padding: 18px 16px 20px;
+  }
+
+  .hero-notice h2 {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+
+  .notice-list {
+    font-size: 13px;
+  }
+
+  .proof-section {
+    padding: 36px 0 48px;
+  }
+
+  .proof-lead {
+    font-size: 15px;
+  }
+
+  .proof-price-grid {
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .proof-flow {
+    margin-top: 22px;
+  }
+}
