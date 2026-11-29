@@ -1,8 +1,7 @@
 const WORKS = window.KUREFUYU_WORKS;
-const GENRES = window.KUREFUYU_GENRES;
 
 const grid = document.getElementById("gallery-grid");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const galleryButtons = document.querySelectorAll(".gallery-btn");
 const lightbox = document.getElementById("lightbox");
 const lightboxClose = document.getElementById("lightbox-close");
 const lightboxImg = document.getElementById("lightbox-img");
@@ -10,8 +9,19 @@ const lightboxTag = document.getElementById("lightbox-tag");
 const lightboxTitle = document.getElementById("lightbox-title");
 const lightboxDesc = document.getElementById("lightbox-desc");
 
-function worksOf(category) {
-  return WORKS.filter((item) => item.category === category);
+/* トップページの2つのボタンと、それぞれで見せるカテゴリ
+   （メッセージカードのボタンでは「メッセージ」と「季節・イベント」の全作品を見せる） */
+const GROUP_CATEGORIES = {
+  thanks: ["thanks"],
+  message: ["message", "season"]
+};
+
+/* ボタンの順番どおりに作品を集める（全4作品が2つのボタンで漏れなく見られる） */
+function worksOfGroup(group) {
+  const categories = GROUP_CATEGORIES[group] || [];
+  return categories.flatMap((category) =>
+    WORKS.filter((item) => item.category === category)
+  );
 }
 
 function thumbMarkup(item) {
@@ -27,7 +37,7 @@ function tagMarkup(item) {
   return `<div class="card-meta"><span class="card-tag">${item.categoryLabel}</span>${date}</div>`;
 }
 
-/* 通常の作品カード（クリックで拡大表示） */
+/* 作品カード（クリックで拡大表示） */
 function createWorkCard(item) {
   const card = document.createElement("article");
   card.className = "work-card";
@@ -50,48 +60,37 @@ function createWorkCard(item) {
   return card;
 }
 
-/* ジャンル別ページへの入口カード（クリックでそのジャンル専門ページへ） */
-function createGenreEntry(genre) {
-  const works = worksOf(genre.category);
-  const cover = works.find((item) => item.id === genre.cover) || works[works.length - 1];
-
-  const card = document.createElement("a");
-  card.className = "work-card work-card--link";
-  card.href = genre.page;
-  card.innerHTML = `
-    ${thumbMarkup(cover)}
-    <div class="work-body">
-      ${tagMarkup(cover)}
-      <h3 class="work-title">${cover.title}</h3>
-      <p class="work-desc">${cover.description}</p>
-      <p class="work-more">全${works.length}作品・時系列で見る<span aria-hidden="true">→</span></p>
-    </div>
-  `;
-  return card;
+/* ボタンの下の「全◯作品」を実際のデータから入れる */
+function setCounts() {
+  galleryButtons.forEach((btn) => {
+    const count = btn.querySelector(".gallery-btn-sub");
+    if (!count) return;
+    const n = worksOfGroup(btn.dataset.group).length;
+    count.textContent = `全${n}作品`;
+  });
 }
 
-function renderWorks(category = "all") {
+let openGroup = null;
+
+/* 同じボタンをもう一度押すと閉じ、別のボタンを押すと切り替える */
+function toggleGroup(group) {
+  openGroup = openGroup === group ? null : group;
+
+  galleryButtons.forEach((btn) => {
+    const isOpen = btn.dataset.group === openGroup;
+    btn.classList.toggle("is-open", isOpen);
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+
   grid.innerHTML = "";
 
-  if (category === "all") {
-    GENRES.forEach((genre) => {
-      if (genre.page) {
-        grid.appendChild(createGenreEntry(genre));
-      } else {
-        worksOf(genre.category).forEach((item) => grid.appendChild(createWorkCard(item)));
-      }
-    });
+  if (!openGroup) {
+    grid.hidden = true;
     return;
   }
 
-  const genre = GENRES.find((g) => g.category === category);
-  if (!genre) return;
-
-  if (genre.page) {
-    grid.appendChild(createGenreEntry(genre));
-  } else {
-    worksOf(genre.category).forEach((item) => grid.appendChild(createWorkCard(item)));
-  }
+  worksOfGroup(openGroup).forEach((item) => grid.appendChild(createWorkCard(item)));
+  grid.hidden = false;
 }
 
 function openLightbox(item) {
@@ -107,16 +106,8 @@ function closeLightbox() {
   lightbox.hidden = true;
 }
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => {
-      b.classList.remove("is-active");
-      b.setAttribute("aria-selected", "false");
-    });
-    btn.classList.add("is-active");
-    btn.setAttribute("aria-selected", "true");
-    renderWorks(btn.dataset.category);
-  });
+galleryButtons.forEach((btn) => {
+  btn.addEventListener("click", () => toggleGroup(btn.dataset.group));
 });
 
 lightboxClose.addEventListener("click", closeLightbox);
@@ -127,4 +118,4 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
-renderWorks("all");
+setCounts();

@@ -254,13 +254,22 @@ br.pc-only {
 
 .site-subtitle {
   max-width: 640px;
-  margin: 0 auto 26px;
+  margin: 0 auto 18px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.95;
   text-align: center;
   text-wrap: pretty;
   word-break: auto-phrase;
+}
+
+/* プロフィール（2段落） */
+.site-subtitle p {
+  margin: 0;
+}
+
+.site-subtitle p + p {
+  margin-top: 8px;
 }
 
 .hero-actions {
@@ -891,7 +900,7 @@ h2::after {
 .hero-notice {
   position: relative;
   width: min(100%, 560px);
-  margin: 26px auto 0;
+  margin: 2px auto 22px;
   padding: 20px 24px 22px;
   background-color: var(--washi-pale);
   background-image: var(--tex-mottle), var(--tex-grain);
@@ -1060,7 +1069,7 @@ h2::after {
 
 @media (max-width: 760px) {
   .hero-notice {
-    margin-top: 20px;
+    margin-top: 2px;
     padding: 18px 16px 20px;
   }
 
@@ -1088,5 +1097,307 @@ h2::after {
 
   .proof-flow {
     margin-top: 22px;
+  }
+}
+
+/* ============================================================
+   2026-11-30 追加②
+   - 作品ギャラリーを2つのボタンに集約（押すとカードが並ぶ）
+   - 「文章の添削・手直し」の01〜03を付箋デザインに
+   ============================================================ */
+
+/* ボタンの上の小さな案内 */
+.gallery-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* 2つの大きなボタン（PCは横並び・スマホは縦積み） */
+.gallery-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, 640px);
+  margin: 0 auto;
+}
+
+.gallery-btn {
+  position: relative;
+  flex: 1 1 250px;
+  max-width: 312px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 19px 22px 17px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  background-color: var(--washi-pale);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 160px 160px;
+  border: 1px solid var(--washi-edge);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease, background-color 0.16s ease;
+}
+
+/* 上端の金茶の細い筋 */
+.gallery-btn::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(169, 139, 86, 0), var(--gold), rgba(169, 139, 86, 0));
+  opacity: 0.75;
+}
+
+.gallery-btn-title {
+  font-family: "Shippori Mincho", serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.gallery-btn-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+/* 開閉のしるし（＋／－） */
+.gallery-btn-mark {
+  font-size: 12px;
+  line-height: 1;
+  color: rgba(180, 62, 51, 0.75);
+  letter-spacing: 0;
+}
+
+.gallery-btn-mark::before {
+  content: "＋";
+}
+
+.gallery-btn.is-open .gallery-btn-mark::before {
+  content: "－";
+}
+
+.gallery-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.gallery-btn:hover .gallery-btn-sub {
+  color: var(--accent);
+}
+
+/* 押している（開いている）ボタンは墨色に */
+.gallery-btn.is-open {
+  background-image: none;
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--washi-pale);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px -8px rgba(42, 36, 32, 0.8);
+}
+
+.gallery-btn.is-open .gallery-btn-sub {
+  color: rgba(252, 249, 242, 0.72);
+}
+
+.gallery-btn.is-open .gallery-btn-mark {
+  color: rgba(252, 249, 242, 0.85);
+}
+
+.gallery-btn.is-open::before {
+  background: linear-gradient(90deg, rgba(169, 139, 86, 0), #c6ae7f, rgba(169, 139, 86, 0));
+  opacity: 0.95;
+}
+
+/* 初期状態は閉じている（カード一覧は出さない） */
+.gallery-grid[hidden] {
+  display: none;
+}
+
+.gallery-section .gallery-grid {
+  margin-top: 28px;
+}
+
+.gallery-grid .work-card {
+  animation: galleryFadeUp 0.32s ease both;
+}
+
+@keyframes galleryFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid .work-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-switch {
+    gap: 12px;
+  }
+
+  .gallery-btn {
+    flex-basis: 100%;
+    max-width: none;
+    padding: 16px 18px 15px;
+  }
+}
+
+/* ------------------------------------------------------------
+   付箋（ふせん）デザイン：文章の添削・手直し 01〜03
+   ------------------------------------------------------------ */
+.proof-flow {
+  gap: 28px 20px;
+  padding-top: 10px;
+  align-items: start;
+}
+
+.sticky-note {
+  position: relative;
+  margin: 0;
+  padding: 26px 18px 22px;
+  list-style: none;
+  text-align: center;
+  border: 1px solid rgba(169, 139, 86, 0.18);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 3px rgba(42, 36, 32, 0.05),
+    0 14px 22px -16px rgba(42, 36, 32, 0.48);
+  transform-origin: 50% 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 控えめな和紙の付箋色（生成り黄・薄桜・薄萌黄） */
+.sticky-note--a {
+  background-color: #f7edcd;
+  background-image: var(--tex-grain);
+  background-size: 150px 150px;
+  transform: rotate(-0.8deg);
+}
+
+.sticky-note--b {
+  background-color: #f7e6e1;
+  background-image: var(--tex-grain);
+  background-size: 150px 150px;
+  transform: rotate(0.5deg);
+}
+
+.sticky-note--c {
+  background-color: #e9eedc;
+  background-image: var(--tex-grain);
+  background-size: 150px 150px;
+  transform: rotate(-0.4deg);
+}
+
+/* 上端に貼った半透明の和紙テープ */
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 78px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background-image: linear-gradient(180deg, rgba(255, 253, 246, 0.78) 0%, rgba(240, 232, 214, 0.58) 100%);
+  border: 1px solid rgba(169, 139, 86, 0.16);
+  box-shadow: 0 1px 2px rgba(42, 36, 32, 0.07);
+  pointer-events: none;
+}
+
+/* 浮き上がって見える足元の影 */
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: -7px;
+  height: 12px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(42, 36, 32, 0.16), rgba(42, 36, 32, 0) 70%);
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ホバーでまっすぐに戻る */
+.sticky-note:hover,
+.sticky-note:focus-within {
+  transform: rotate(0deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 3px 4px rgba(42, 36, 32, 0.06),
+    0 20px 30px -18px rgba(42, 36, 32, 0.55);
+}
+
+.sticky-note .step-num {
+  margin: 0 auto 4px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(180, 62, 51, 0.38);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.sticky-note p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4a423a;
+  line-height: 1.9;
+  text-align: center;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+@media (max-width: 760px) {
+  .proof-flow {
+    gap: 24px 16px;
+    padding-top: 8px;
+  }
+
+  .sticky-note {
+    padding: 22px 16px 20px;
+  }
+
+  /* スマホでは傾きを控えめに（横にはみ出さないように） */
+  .sticky-note--a {
+    transform: rotate(-0.5deg);
+  }
+
+  .sticky-note--b {
+    transform: rotate(0.35deg);
+  }
+
+  .sticky-note--c {
+    transform: rotate(-0.3deg);
+  }
+
+  .sticky-note p {
+    font-size: 13px;
+    line-height: 1.85;
   }
 }

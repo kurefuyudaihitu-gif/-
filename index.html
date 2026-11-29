@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>くれふゆ｜手書きサンクスカード・メッセージカード作品見本</title>
-  <meta name="description" content="サンクスカード・メッセージカード代筆「くれふゆ（@kurefuyu）」の作品見本ギャラリーです。手書きの温かさを1枚から丁寧にお届けします。" />
+  <title>くれふゆ代筆｜手書きサンクスカード・メッセージカード</title>
+  <meta name="description" content="サンクスカード・メッセージカード代筆「くれふゆ代筆（@kurefuyu）」の作品ギャラリーです。手書きの温かさを1枚から丁寧にお届けします。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -18,11 +18,22 @@
       </figure>
       <div class="hero-copy">
         <div class="brand-badge">手書きカード代筆</div>
-        <h1 class="site-title">くれふゆ 作品見本</h1>
-        <p class="site-subtitle">
-          サンクスカード・メッセージカードを、<br class="sp-only" />想いに合わせた手書き文字でお届けします。<br />
-          ショップの同梱カードや、<br class="sp-only" />大切な方へのひとことにも。
-        </p>
+        <h1 class="site-title">くれふゆ代筆</h1>
+        <div class="site-subtitle">
+          <p>受け取る方の心に残るカードを作成します</p>
+          <p>
+            手書きのカードをお渡しする事で<br class="sp-only" />ご縁ができたり、<br class="pc-only" />購入されやすくなる<br class="sp-only" />きっかけ作りにいかがですか
+          </p>
+        </div>
+
+        <aside class="hero-notice">
+          <h2>お客様へのお知らせ</h2>
+          <ul class="notice-list">
+            <li>ご依頼が確定した翌日から<br class="sp-only" />7日間の間に発送いたします</li>
+            <li>住所、氏名の個人情報は<br class="sp-only" />発送以外に使用しません</li>
+          </ul>
+        </aside>
+
         <div class="hero-actions">
           <span class="hero-price">
             <strong>1枚 300円〜</strong>
@@ -33,31 +44,31 @@
             X（@kurefuyu）で相談する
           </a>
         </div>
-
-        <aside class="hero-notice">
-          <h2>お客様へのお知らせ</h2>
-          <ul class="notice-list">
-            <li>ご依頼が確定した翌日から<br class="sp-only" />7日間の間に発送いたします</li>
-            <li>住所、氏名の個人情報は<br class="sp-only" />発送以外に使用しません</li>
-          </ul>
-        </aside>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="gallery-section" aria-label="作品見本ギャラリー">
+    <section class="gallery-section" aria-label="作品ギャラリー">
       <div class="section-head">
         <h2>作品ギャラリー</h2>
-        <div class="filter-bar" role="tablist" aria-label="カテゴリ絞り込み">
-          <button class="filter-btn is-active" data-category="all" role="tab" aria-selected="true">すべて</button>
-          <button class="filter-btn" data-category="thanks" role="tab" aria-selected="false">サンクスカード</button>
-          <button class="filter-btn" data-category="message" role="tab" aria-selected="false">メッセージ</button>
-          <button class="filter-btn" data-category="season" role="tab" aria-selected="false">季節・イベント</button>
-        </div>
+        <p class="gallery-hint">ボタンを押すと作品が並びます</p>
       </div>
 
-      <div id="gallery-grid" class="gallery-grid"></div>
+      <div class="gallery-switch" role="group" aria-label="作品カテゴリを選ぶ">
+        <button class="gallery-btn" type="button" data-group="thanks" aria-expanded="false" aria-controls="gallery-grid">
+          <span class="gallery-btn-title">サンクスカード</span>
+          <span class="gallery-btn-sub">全1作品</span>
+          <span class="gallery-btn-mark" aria-hidden="true"></span>
+        </button>
+        <button class="gallery-btn" type="button" data-group="message" aria-expanded="false" aria-controls="gallery-grid">
+          <span class="gallery-btn-title">メッセージカード</span>
+          <span class="gallery-btn-sub">全3作品</span>
+          <span class="gallery-btn-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid" hidden></div>
     </section>
 
     <section class="order-section">
@@ -116,15 +127,15 @@
       </div>
 
       <ol class="steps-grid proof-flow">
-        <li class="step-card">
+        <li class="sticky-note sticky-note--a">
           <span class="step-num">01</span>
           <p>HPで決済後、<br />XのDMで直したい文章を送ってください</p>
         </li>
-        <li class="step-card">
+        <li class="sticky-note sticky-note--b">
           <span class="step-num">02</span>
           <p>直した文章を、<br class="sp-only" />DMでお返しします</p>
         </li>
-        <li class="step-card">
+        <li class="sticky-note sticky-note--c">
           <span class="step-num">03</span>
           <p>手書きで書いてほしい場合は<br />代筆もさせていただきます<br />（代筆料金がかかります）</p>
         </li>
