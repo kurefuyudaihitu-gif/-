@@ -48,18 +48,47 @@ body {
   color: var(--ink);
   font-family: "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
   line-height: 1.8;
+  /* 背景は body::before（水彩イラスト）＋ body::after（和紙色のベール）で作る */
   background-color: var(--washi-light);
-  background-image:
-    var(--tex-mottle),
-    var(--tex-fiber),
-    var(--tex-grain),
-    radial-gradient(120% 70% at 50% -10%, #fbf7ee 0%, rgba(251, 247, 238, 0) 55%),
-    linear-gradient(180deg, #f7f2e8 0%, #f3ecdd 42%, var(--washi-deep) 100%);
-  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
-  background-size: 640px 640px, 420px 420px, 200px 200px, cover, cover;
-  background-attachment: scroll;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   背景：水彩イラスト（気球・お城・うさぎ・バンビ）
+   2026-11-30 追加
+   - 固定配置（position: fixed）にして、スマホでも変にズームしないように
+   - 文字が沈まないよう、上に和紙色の淡いベールと紙の粒子を重ねる
+   ============================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--washi-light);
+  background-image: url("images/bg-watercolor.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    var(--tex-grain),
+    linear-gradient(
+      180deg,
+      rgba(252, 249, 242, 0.56) 0%,
+      rgba(252, 249, 242, 0.4) 46%,
+      rgba(250, 245, 236, 0.58) 100%
+    );
+  background-size: 200px 200px, cover;
+  background-repeat: repeat, no-repeat;
+  pointer-events: none;
 }
 
 ::selection {
@@ -102,29 +131,25 @@ br.pc-only {
 .hero {
   position: relative;
   padding: 56px 0 46px;
-  border-bottom: 1px solid var(--washi-edge);
-  background: linear-gradient(180deg, rgba(252, 249, 242, 0.62) 0%, rgba(252, 249, 242, 0) 80%);
   text-align: center;
 }
 
-/* 和紙の端に重なる細い罫線 */
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -5px;
-  height: 1px;
-  background: rgba(42, 36, 32, 0.05);
-  pointer-events: none;
-}
-
+/* ヒーロー全体を、背景イラストの上に置いた半透明の和紙パネルに */
 .hero-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(18px, 3vw, 28px);
   text-align: center;
+  padding: clamp(24px, 3.2vw, 38px) clamp(18px, 3vw, 40px) clamp(26px, 3.4vw, 42px);
+  background-color: rgba(255, 252, 248, 0.86);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 200px 200px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 1px rgba(42, 36, 32, 0.04),
+    0 26px 52px -34px rgba(76, 52, 86, 0.55);
 }
 
 .hero-copy {
@@ -136,7 +161,11 @@ br.pc-only {
 .hero-visual {
   position: relative;
   margin: 0;
-  width: clamp(200px, 26vw, 272px);
+  width: clamp(220px, 29vw, 310px);
+}
+
+.hero-visual picture {
+  display: block;
 }
 
 /* イラストの背後に滲む、朱と金茶の淡い円 */
@@ -154,22 +183,14 @@ br.pc-only {
   z-index: 0;
 }
 
-/* 和紙の台紙に貼ったようなポートレート */
+/* くれふゆのメインイラスト（透過PNG／WebP） */
 .hero-portrait {
   position: relative;
   z-index: 1;
   display: block;
   width: 100%;
   height: auto;
-  padding: 10px;
-  background-color: var(--washi-pale);
-  background-image: var(--tex-mottle), var(--tex-grain);
-  background-size: 640px 640px, 150px 150px;
-  border: 1px solid var(--washi-edge);
-  border-radius: var(--radius);
-  box-shadow:
-    0 0 0 5px rgba(252, 249, 242, 0.45),
-    var(--shadow);
+  filter: drop-shadow(0 12px 20px rgba(88, 62, 96, 0.16));
 }
 
 /* ヒーローの「1枚 300円〜」のお知らせ（色紙を重ねたような台） */
@@ -359,7 +380,7 @@ br.pc-only {
   }
 
   .hero-visual {
-    width: min(230px, 60vw);
+    width: min(260px, 64vw);
   }
 
   .site-title {
@@ -398,6 +419,8 @@ h2 {
   letter-spacing: 0.1em;
   text-align: center;
   color: var(--ink);
+  /* 背景イラストの上でも見出しが沈まないよう、白い halo を薄く落とす */
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 252, 248, 0.95);
 }
 
 /* 見出しの下の細い朱の筋 */
@@ -551,11 +574,19 @@ h2::after {
 /* ============================================================
    ご依頼の流れ
    ============================================================ */
+/* 背景イラストの上に置く、半透明の和紙パネル */
 .order-section {
   position: relative;
-  padding: 44px 0 60px;
-  border-top: 1px solid var(--washi-edge);
-  background: linear-gradient(180deg, rgba(252, 249, 242, 0.38) 0%, rgba(252, 249, 242, 0) 60%);
+  margin: 4px 0 24px;
+  padding: 40px clamp(18px, 3vw, 36px) 44px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  background-color: rgba(255, 252, 248, 0.86);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 200px 200px;
+  box-shadow:
+    0 1px 1px rgba(42, 36, 32, 0.04),
+    0 26px 52px -36px rgba(76, 52, 86, 0.5);
   text-align: center;
 }
 
@@ -656,8 +687,8 @@ h2::after {
 }
 
 .site-footer {
-  border-top: 1px solid var(--washi-edge);
-  background: linear-gradient(180deg, rgba(239, 231, 214, 0.5) 0%, rgba(239, 231, 214, 0) 100%);
+  border-top: 1px solid rgba(226, 216, 197, 0.7);
+  background: rgba(252, 249, 242, 0.74);
   padding: 24px 0;
   text-align: center;
   font-size: 13px;
@@ -796,6 +827,19 @@ h2::after {
 .hero--compact {
   padding: 34px 0 32px;
   text-align: center;
+}
+
+/* ジャンル別ページのヒーローも、背景イラストの上の和紙パネルに */
+.hero--compact .container {
+  padding: 26px clamp(18px, 3vw, 32px) 28px;
+  background-color: rgba(255, 252, 248, 0.86);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 200px 200px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 1px rgba(42, 36, 32, 0.04),
+    0 26px 52px -34px rgba(76, 52, 86, 0.55);
 }
 
 .back-link {
@@ -961,9 +1005,16 @@ h2::after {
    文章の添削・手直し
    ------------------------------------------------------------ */
 .proof-section {
-  padding: 44px 0 60px;
-  border-top: 1px solid var(--washi-edge);
-  background: linear-gradient(180deg, rgba(252, 249, 242, 0.34) 0%, rgba(252, 249, 242, 0) 55%);
+  margin: 0 0 28px;
+  padding: 40px clamp(18px, 3vw, 36px) 44px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  background-color: rgba(255, 252, 248, 0.86);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 200px 200px;
+  box-shadow:
+    0 1px 1px rgba(42, 36, 32, 0.04),
+    0 26px 52px -36px rgba(76, 52, 86, 0.5);
   text-align: center;
 }
 
@@ -1083,7 +1134,7 @@ h2::after {
   }
 
   .proof-section {
-    padding: 36px 0 48px;
+    padding: 32px clamp(16px, 3vw, 28px) 36px;
   }
 
   .proof-lead {
@@ -1109,10 +1160,13 @@ h2::after {
 /* ボタンの上の小さな案内 */
 .gallery-hint {
   margin: 0;
+  padding: 3px 13px;
   font-size: 12.5px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-align: center;
+  background: rgba(255, 252, 248, 0.78);
+  border-radius: 999px;
 }
 
 /* 2つの大きなボタン（PCは横並び・スマホは縦積み） */
