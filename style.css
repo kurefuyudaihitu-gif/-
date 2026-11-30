@@ -82,9 +82,9 @@ body::after {
     var(--tex-grain),
     linear-gradient(
       180deg,
-      rgba(252, 249, 242, 0.46) 0%,
-      rgba(252, 249, 242, 0.34) 46%,
-      rgba(250, 245, 236, 0.52) 100%
+      rgba(252, 249, 242, 0.32) 0%,
+      rgba(252, 249, 242, 0.2) 46%,
+      rgba(250, 245, 236, 0.4) 100%
     );
   background-size: 200px 200px, cover;
   background-repeat: repeat, no-repeat;
