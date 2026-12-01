@@ -285,13 +285,24 @@ br.pc-only {
   word-break: auto-phrase;
 }
 
-/* プロフィール（2段落） */
+/* プロフィール（2026-12-01 6行に変更） */
 .site-subtitle p {
   margin: 0;
 }
 
 .site-subtitle p + p {
-  margin-top: 8px;
+  margin-top: 5px;
+}
+
+/* 先頭の「代筆屋」は屋号として少し強める */
+.site-subtitle .subtitle-role {
+  margin-bottom: 3px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  line-height: 1.7;
 }
 
 .hero-actions {
