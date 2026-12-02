@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お問い合わせ・ご依頼｜くれふゆ代筆</title>
+  <meta name="description" content="くれふゆ代筆（@kurefuyu）へのお問い合わせ・ご依頼フォームです。ご用途・文字数・ご希望の納期をお知らせください。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#fcf9f2" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero hero--compact">
+    <div class="container">
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+      <div class="brand-badge">お問い合わせ</div>
+      <h1 class="site-title">お問い合わせ・ご依頼</h1>
+      <p class="order-lead">
+        ご用途・文字数・ご希望の納期をお知らせください。<br class="sp-only" />
+        内容を確認のうえ、ご記入いただいたご連絡先へお返事いたします。
+      </p>
+    </div>
+  </header>
+
+  <main class="container contact-main">
+    <div id="sent-notice" class="sent-notice" role="status" hidden>
+      <p>お問い合わせを受け付けました。内容を確認のうえ、ご記入いただいたご連絡先へお返事いたします。</p>
+    </div>
+
+    <section class="contact-section" aria-label="お問い合わせフォーム">
+      <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="【くれふゆ代筆】新しいお問い合わせ・ご依頼" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value="https://kurefuyudaihitu-gif.github.io/-/contact.html?sent=1" />
+
+        <!-- スパム対策用の非表示フィールド（人が見ることはありません） -->
+        <div class="honey" aria-hidden="true">
+          <label for="honey-field">この欄は記入しないでください</label>
+          <input id="honey-field" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="purpose">
+            用途<span class="req">必須</span>
+          </label>
+          <p class="form-hint">例：サンクスカード、お礼状、お祝いのメッセージなど</p>
+          <input class="form-input" id="purpose" name="用途" type="text" required
+            placeholder="例：サンクスカード、お礼状、お祝いのメッセージ" />
+          <div class="tag-chips" role="group" aria-label="用途の入力候補">
+            <button class="tag-chip" type="button" data-target="purpose">サンクスカード</button>
+            <button class="tag-chip" type="button" data-target="purpose">お礼状</button>
+            <button class="tag-chip" type="button" data-target="purpose">お祝いのメッセージ</button>
+            <button class="tag-chip" type="button" data-target="purpose">季節のご挨拶</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="length">
+            文字数<span class="req">必須</span>
+          </label>
+          <p class="form-hint">例：100文字前後、一言（30字ほど）など</p>
+          <input class="form-input" id="length" name="文字数" type="text" required
+            placeholder="例：100文字前後、一言（30字ほど）" />
+          <div class="tag-chips" role="group" aria-label="文字数の入力候補">
+            <button class="tag-chip" type="button" data-target="length">一言（30字ほど）</button>
+            <button class="tag-chip" type="button" data-target="length">100文字前後</button>
+            <button class="tag-chip" type="button" data-target="length">200文字前後</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="deadline">
+            希望納期<span class="req">必須</span>
+          </label>
+          <p class="form-hint">例：12月10日頃まで、なるべく早め など</p>
+          <input class="form-input" id="deadline" name="希望納期" type="text" required
+            placeholder="例：12月10日頃まで、なるべく早め" />
+          <div class="tag-chips" role="group" aria-label="希望納期の入力候補">
+            <button class="tag-chip" type="button" data-target="deadline">なるべく早め</button>
+            <button class="tag-chip" type="button" data-target="deadline">1週間以内</button>
+            <button class="tag-chip" type="button" data-target="deadline">2週間以内</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="name">
+            お名前（ニックネーム可）<span class="req">必須</span>
+          </label>
+          <input class="form-input" id="name" name="お名前" type="text" required
+            autocomplete="name" placeholder="例：くれふゆ ／ はな" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="contact">
+            ご連絡先（XのIDまたはメールアドレス）<span class="req">必須</span>
+          </label>
+          <input class="form-input" id="contact" name="ご連絡先" type="text" required
+            autocomplete="off" inputmode="email" placeholder="例：@kurefuyu ／ kurefuyu@example.com" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="message">
+            その他ご要望・ご相談内容<span class="opt">任意</span>
+          </label>
+          <p class="form-hint">文面の雰囲気、枚数、郵送方法（普通郵送・速達・レターパックライト）のご希望など</p>
+          <textarea class="form-textarea" id="message" name="その他ご要望・ご相談内容" rows="6"
+            placeholder="例：やわらかい雰囲気で。2枚お願いしたいです。郵送はレターパックライトでお願いします。"></textarea>
+        </div>
+
+        <div class="contact-submit">
+          <button class="btn btn-primary" type="submit">この内容で送信する</button>
+          <p class="form-privacy">
+            ご記入いただいた内容は、お問い合わせへのお返事とお品物のお届けのためにのみ使用します。<br />
+            うまく送信できないときは、X（@kurefuyu）のDMへご連絡ください。
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <p class="contact-back">
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© くれふゆ（@kurefuyu）</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 送信後に ?sent=1 で戻ってきたら、完了メッセージを表示する */
+      var params = new URLSearchParams(window.location.search);
+      var notice = document.getElementById("sent-notice");
+      if (notice && params.get("sent") === "1") {
+        notice.hidden = false;
+        window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      }
+
+      /* 入力候補のタグ：押すと入力欄に入る（もう一度押すと外れる）。自由入力もできる */
+      var chips = document.querySelectorAll(".tag-chip");
+      Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener("click", function () {
+          var target = document.getElementById(chip.dataset.target);
+          if (!target) return;
+          var value = chip.textContent.trim();
+          var parts = target.value
+            .split(/[、,]/)
+            .map(function (part) { return part.trim(); })
+            .filter(function (part) { return part !== ""; });
+          var index = parts.indexOf(value);
+          if (index === -1) {
+            parts.push(value);
+          } else {
+            parts.splice(index, 1);
+          }
+          target.value = parts.join("、");
+          chip.classList.toggle("is-on", index === -1);
+          target.focus();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
