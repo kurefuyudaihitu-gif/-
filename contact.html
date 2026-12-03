@@ -32,7 +32,7 @@
     </div>
 
     <section class="contact-section" aria-label="お問い合わせフォーム">
-      <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST">
+      <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_subject" value="【くれふゆ代筆】新しいお問い合わせ・ご依頼" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://kurefuyudaihitu-gif.github.io/-/contact.html?sent=1" />
@@ -103,10 +103,42 @@
         </div>
 
         <div class="form-field">
+          <label class="form-label" for="voice-file">
+            声の録音データ添付<span class="opt">任意</span>
+          </label>
+          <p class="form-hint">
+            文字を打つのが大変な場合は、スマホのボイスメモなどで録音した音声ファイルをそのまま添付できます（10MBまで・m4a / mp3 / wav など対応）。
+          </p>
+          <div class="voice-attach">
+            <input class="voice-input" id="voice-file" name="attachment" type="file"
+              accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm,.3gp" />
+            <label class="voice-pick" for="voice-file">
+              <svg class="voice-pick-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M9 20.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              音声ファイルを選ぶ
+            </label>
+            <div class="voice-file" id="voice-file-info" hidden>
+              <span class="voice-file-label">選択中：</span>
+              <span class="voice-file-name" id="voice-file-name"></span>
+              <span class="voice-file-size" id="voice-file-size"></span>
+              <button class="voice-clear" id="voice-clear" type="button">取り消す</button>
+            </div>
+            <p class="voice-error" id="voice-error" role="alert" hidden>
+              このファイルは10MBを超えているため送信できません。10MB以内の音声ファイルを選ぶか、お手数ですが文字でのご記入をお願いします。
+            </p>
+          </div>
+        </div>
+
+        <div class="form-field">
           <label class="form-label" for="message">
             その他ご要望・ご相談内容<span class="opt">任意</span>
           </label>
-          <p class="form-hint">文面の雰囲気、枚数、郵送方法（普通郵送・速達・レターパックライト）のご希望など</p>
+          <p class="form-hint">
+            文面の雰囲気、枚数、郵送方法（普通郵送・速達・レターパックライト）のご希望など。<br />
+            音声で伝えていただいた場合は、空欄のままで大丈夫です。
+          </p>
           <textarea class="form-textarea" id="message" name="その他ご要望・ご相談内容" rows="6"
             placeholder="例：やわらかい雰囲気で。2枚お願いしたいです。郵送はレターパックライトでお願いします。"></textarea>
         </div>
@@ -164,6 +196,63 @@
           target.focus();
         });
       });
+
+      /* 音声ファイルの添付：ファイル名とサイズを表示し、10MBを超えたら送信を止める */
+      var voiceInput = document.getElementById("voice-file");
+      if (voiceInput) {
+        var MAX_BYTES = 10 * 1024 * 1024;
+        var voiceForm = voiceInput.form;
+        var voiceInfo = document.getElementById("voice-file-info");
+        var voiceName = document.getElementById("voice-file-name");
+        var voiceSize = document.getElementById("voice-file-size");
+        var voiceClear = document.getElementById("voice-clear");
+        var voiceError = document.getElementById("voice-error");
+        var tooLarge = false;
+
+        var formatSize = function (bytes) {
+          if (bytes >= 1024 * 1024) {
+            return (Math.round((bytes / (1024 * 1024)) * 10) / 10) + "MB";
+          }
+          return Math.max(1, Math.round(bytes / 1024)) + "KB";
+        };
+
+        voiceInput.addEventListener("change", function () {
+          var file = voiceInput.files && voiceInput.files[0];
+          voiceError.hidden = true;
+          tooLarge = false;
+          voiceInput.removeAttribute("aria-invalid");
+          if (!file) {
+            voiceInfo.hidden = true;
+            return;
+          }
+          voiceName.textContent = file.name;
+          voiceSize.textContent = "（" + formatSize(file.size) + "）";
+          voiceInfo.hidden = false;
+          if (file.size > MAX_BYTES) {
+            tooLarge = true;
+            voiceError.hidden = false;
+            voiceInput.setAttribute("aria-invalid", "true");
+          }
+        });
+
+        voiceClear.addEventListener("click", function () {
+          voiceInput.value = "";
+          voiceInfo.hidden = true;
+          voiceError.hidden = true;
+          tooLarge = false;
+          voiceInput.removeAttribute("aria-invalid");
+          voiceInput.focus();
+        });
+
+        voiceForm.addEventListener("submit", function (event) {
+          if (tooLarge) {
+            event.preventDefault();
+            voiceError.hidden = false;
+            voiceInput.focus();
+            voiceError.scrollIntoView({ block: "center", behavior: "smooth" });
+          }
+        });
+      }
     })();
   </script>
 </body>
