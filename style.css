@@ -2139,6 +2139,7 @@ h2::after {
 /* 写真の左右に余計な帯が出ないよう、写真の幅に合わせて中央に置く */
 .lightbox--samples .lightbox-content img {
   width: auto;
+  height: 68vh;
   max-width: 100%;
   margin: 0 auto;
   background-color: transparent;
