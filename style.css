@@ -2091,6 +2091,11 @@ h2::after {
   background-color: #ece2cf;
 }
 
+/* 横長の写真のカードは、台紙も写真の比率に合わせて余白を作らない */
+.sample-card--wide img {
+  aspect-ratio: 4 / 3;
+}
+
 .samples-actions {
   display: flex;
   flex-wrap: wrap;
