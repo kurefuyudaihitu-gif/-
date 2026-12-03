@@ -406,6 +406,13 @@ br.pc-only {
     font-size: 14.5px;
     line-height: 1.9;
   }
+
+  /* スマホで「問い合わせから完了までの流れ」が途中で折れないよう少し詰める */
+  .order-section h2,
+  .gallery-section h2 {
+    font-size: 19px;
+    letter-spacing: 0.06em;
+  }
 }
 
 /* ============================================================
@@ -434,6 +441,9 @@ h2 {
   letter-spacing: 0.1em;
   text-align: center;
   color: var(--ink);
+  /* 長い見出しが語の途中で折れないように */
+  word-break: auto-phrase;
+  text-wrap: balance;
   /* 背景イラストの上でも見出しが沈まないよう、白い halo を薄く落とす */
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 252, 248, 0.95);
 }
