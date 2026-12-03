@@ -1975,3 +1975,211 @@ h2::after {
   justify-content: center;
   margin-top: 28px;
 }
+
+/* ============================================================
+   サンプル一覧（2026-12-03 追加）
+   - トップ：「今月のカード」と「問い合わせから完了までの流れ」の間のボタン
+   - samples.html：写真の一覧グリッドと拡大表示
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   トップページ：サンプルを見るボタン
+   ------------------------------------------------------------ */
+.samples-cta {
+  margin: 4px 0 24px;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.samples-cta-btn {
+  gap: 9px;
+  padding: 15px 40px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.samples-cta-arrow {
+  display: inline-block;
+  font-family: "Shippori Mincho", serif;
+  transition: transform 0.15s ease;
+}
+
+.samples-cta-btn:hover .samples-cta-arrow {
+  transform: translateX(3px);
+}
+
+.samples-cta-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .samples-cta-btn {
+    width: 100%;
+    padding: 13px 18px;
+  }
+}
+
+/* ------------------------------------------------------------
+   サンプル一覧ページ
+   ------------------------------------------------------------ */
+.samples-main {
+  padding-bottom: 8px;
+}
+
+.samples-section {
+  margin: 4px 0 8px;
+  padding: 28px clamp(12px, 2.6vw, 26px) 32px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  background-color: rgba(255, 252, 248, 0.86);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 200px 200px;
+  box-shadow:
+    0 1px 1px rgba(42, 36, 32, 0.04),
+    0 26px 52px -36px rgba(76, 52, 86, 0.5);
+}
+
+.samples-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.samples-item {
+  min-width: 0;
+}
+
+/* 和紙の台紙に写真を載せたカード。写真は切らずに全体を見せる */
+.sample-card {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border: 1px solid var(--washi-edge);
+  border-radius: 8px;
+  background-color: var(--washi-pale);
+  background-image: var(--tex-grain);
+  background-size: 160px 160px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    var(--shadow);
+  cursor: zoom-in;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.sample-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(180, 62, 51, 0.4);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    var(--shadow-lift);
+}
+
+.sample-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 4px;
+  background-color: #ece2cf;
+}
+
+.samples-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 44px;
+}
+
+@media (max-width: 900px) {
+  .samples-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 620px) {
+  .samples-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .samples-section {
+    padding: 16px 12px 20px;
+  }
+
+  .sample-card {
+    padding: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .samples-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   サンプル一覧の拡大表示
+   ------------------------------------------------------------ */
+.lightbox--samples .lightbox-content {
+  max-width: 680px;
+}
+
+.lightbox-navrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--washi-edge);
+  background-color: rgba(252, 249, 242, 0.96);
+  color: var(--ink);
+  font-family: "Shippori Mincho", serif;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.lightbox-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lightbox-counter {
+  margin: 0;
+  min-width: 62px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 拡大表示中は後ろのページを動かさない */
+body.is-lightbox-open {
+  overflow: hidden;
+}
+
+@media (max-height: 640px) {
+  .lightbox--samples .lightbox-content img {
+    max-height: 50vh;
+  }
+}
