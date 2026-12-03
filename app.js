@@ -1,7 +1,7 @@
-const WORKS = window.KUREFUYU_WORKS;
+/* ============================================================
+   トップページ：今月のカード スライドと拡大表示（ライトボックス）
+   ============================================================ */
 
-const grid = document.getElementById("gallery-grid");
-const galleryButtons = document.querySelectorAll(".gallery-btn");
 const lightbox = document.getElementById("lightbox");
 const lightboxClose = document.getElementById("lightbox-close");
 const lightboxImg = document.getElementById("lightbox-img");
@@ -9,106 +9,21 @@ const lightboxTag = document.getElementById("lightbox-tag");
 const lightboxTitle = document.getElementById("lightbox-title");
 const lightboxDesc = document.getElementById("lightbox-desc");
 
-/* トップページの2つのボタンと、それぞれで見せるカテゴリ
-   （メッセージカードのボタンでは「メッセージ」と「季節・イベント」の全作品を見せる） */
-const GROUP_CATEGORIES = {
-  thanks: ["thanks"],
-  message: ["message", "season"]
-};
-
-/* ボタンの順番どおりに作品を集める（全4作品が2つのボタンで漏れなく見られる） */
-function worksOfGroup(group) {
-  const categories = GROUP_CATEGORIES[group] || [];
-  return categories.flatMap((category) =>
-    WORKS.filter((item) => item.category === category)
-  );
-}
-
-function thumbMarkup(item) {
-  return `
-    <div class="work-thumb-wrap">
-      <img class="work-thumb" src="${item.image}" alt="${item.title}" loading="lazy" />
-    </div>
-  `;
-}
-
-function tagMarkup(item) {
-  const date = item.date ? `<span class="work-date">${item.date}</span>` : "";
-  return `<div class="card-meta"><span class="card-tag">${item.categoryLabel}</span>${date}</div>`;
-}
-
-/* 作品カード（クリックで拡大表示） */
-function createWorkCard(item) {
-  const card = document.createElement("article");
-  card.className = "work-card";
-  card.tabIndex = 0;
-  card.innerHTML = `
-    ${thumbMarkup(item)}
-    <div class="work-body">
-      ${tagMarkup(item)}
-      <h3 class="work-title">${item.title}</h3>
-    </div>
-  `;
-  card.addEventListener("click", () => openLightbox(item));
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      openLightbox(item);
-    }
-  });
-  return card;
-}
-
-/* ボタンの下の「全◯作品」を実際のデータから入れる */
-function setCounts() {
-  galleryButtons.forEach((btn) => {
-    const count = btn.querySelector(".gallery-btn-sub");
-    if (!count) return;
-    const n = worksOfGroup(btn.dataset.group).length;
-    count.textContent = `全${n}作品`;
-  });
-}
-
-let openGroup = null;
-
-/* 同じボタンをもう一度押すと閉じ、別のボタンを押すと切り替える */
-function toggleGroup(group) {
-  openGroup = openGroup === group ? null : group;
-
-  galleryButtons.forEach((btn) => {
-    const isOpen = btn.dataset.group === openGroup;
-    btn.classList.toggle("is-open", isOpen);
-    btn.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  grid.innerHTML = "";
-
-  if (!openGroup) {
-    grid.hidden = true;
-    return;
-  }
-
-  worksOfGroup(openGroup).forEach((item) => grid.appendChild(createWorkCard(item)));
-  grid.hidden = false;
-}
-
+/* 拡大表示（タグが空のときはタグを隠す） */
 function openLightbox(item) {
   lightboxImg.src = item.image;
   lightboxImg.alt = item.title;
-  lightboxTag.textContent = item.categoryLabel;
+  lightboxTag.textContent = item.categoryLabel || "";
+  lightboxTag.hidden = !item.categoryLabel;
   lightboxTitle.textContent = item.title;
-  lightboxDesc.textContent = "";
-  lightboxDesc.hidden = true;
+  lightboxDesc.textContent = item.desc || "";
+  lightboxDesc.hidden = !item.desc;
   lightbox.hidden = false;
 }
 
 function closeLightbox() {
   lightbox.hidden = true;
 }
-
-galleryButtons.forEach((btn) => {
-  btn.addEventListener("click", () => toggleGroup(btn.dataset.group));
-});
 
 lightboxClose.addEventListener("click", closeLightbox);
 lightbox.addEventListener("click", (e) => {
@@ -118,4 +33,79 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
-setCounts();
+/* ------------------------------------------------------------
+   今月のカード：横スライド（スワイプ＋左右ボタン＋ドット）
+   ------------------------------------------------------------ */
+const track = document.getElementById("monthly-track");
+const prevBtn = document.getElementById("monthly-prev");
+const nextBtn = document.getElementById("monthly-next");
+const dotsWrap = document.getElementById("monthly-dots");
+const slides = track ? Array.from(track.querySelectorAll(".monthly-slide")) : [];
+
+let slideIndex = 0;
+
+/* ドットを作る */
+slides.forEach((_, i) => {
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.className = "monthly-dot";
+  dot.setAttribute("aria-label", `${i + 1}枚目のカードへ`);
+  dot.addEventListener("click", () => goToSlide(i));
+  dotsWrap.appendChild(dot);
+});
+
+function markDot() {
+  dotsWrap.querySelectorAll(".monthly-dot").forEach((dot, i) => {
+    dot.classList.toggle("is-active", i === slideIndex);
+  });
+}
+
+function goToSlide(i) {
+  slideIndex = Math.max(0, Math.min(slides.length - 1, i));
+  track.scrollTo({
+    left: track.clientWidth * slideIndex,
+    behavior: "smooth",
+  });
+  markDot();
+}
+
+/* スワイプ・スクロールに追従して現在位置を取る */
+let scrollRaf = 0;
+track.addEventListener("scroll", () => {
+  cancelAnimationFrame(scrollRaf);
+  scrollRaf = requestAnimationFrame(() => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== slideIndex) {
+      slideIndex = Math.max(0, Math.min(slides.length - 1, i));
+      markDot();
+    }
+  });
+});
+
+prevBtn.addEventListener("click", () => goToSlide(slideIndex - 1));
+nextBtn.addEventListener("click", () => goToSlide(slideIndex + 1));
+
+/* キーボードの左右で動かす */
+track.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    goToSlide(slideIndex - 1);
+  } else if (e.key === "ArrowRight") {
+    e.preventDefault();
+    goToSlide(slideIndex + 1);
+  }
+});
+
+/* タップで拡大表示 */
+track.querySelectorAll(".monthly-zoom").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    openLightbox({
+      image: btn.dataset.image,
+      title: btn.dataset.title,
+      categoryLabel: "今月のカード",
+      desc: "",
+    });
+  });
+});
+
+markDot();

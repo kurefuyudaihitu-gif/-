@@ -51,6 +51,38 @@
       </ul>
     </aside>
 
+    <section class="monthly-section" aria-label="今月のカード">
+      <h2>今月のカード</h2>
+      <div class="monthly-slider">
+        <button class="monthly-nav monthly-nav--prev" id="monthly-prev" type="button" aria-label="前のカードへ">‹</button>
+        <ul class="monthly-track" id="monthly-track" tabindex="0" aria-label="今月のカード（左右にスクロールできます）">
+          <li class="monthly-slide">
+            <button class="monthly-zoom" type="button" data-image="images/monthly-01.jpg" data-title="今年も大変お世話になりました">
+              <img src="images/monthly-01.jpg" alt="「今年も大変お世話になりました」と書かれたサンクスカード" width="1400" height="952" loading="lazy" />
+            </button>
+          </li>
+          <li class="monthly-slide">
+            <button class="monthly-zoom" type="button" data-image="images/monthly-02.jpg" data-title="幸せいっぱいの一日になりますように Merry Christmas">
+              <img src="images/monthly-02.jpg" alt="「幸せいっぱいの一日になりますように Merry Christmas」と書かれたクリスマスカード" width="1400" height="939" loading="lazy" />
+            </button>
+          </li>
+          <li class="monthly-slide">
+            <button class="monthly-zoom" type="button" data-image="images/monthly-03.jpg" data-title="thank you">
+              <img src="images/monthly-03.jpg" alt="「thank you」と書かれたクラフトカード" width="1400" height="934" loading="lazy" />
+            </button>
+          </li>
+          <li class="monthly-slide">
+            <button class="monthly-zoom" type="button" data-image="images/monthly-04.jpg" data-title="この度は当店をご利用くださいましてありがとうございます">
+              <img src="images/monthly-04.jpg" alt="「この度は当店をご利用くださいましてありがとうございます」と書かれたメッセージカード" width="1400" height="992" loading="lazy" />
+            </button>
+          </li>
+        </ul>
+        <button class="monthly-nav monthly-nav--next" id="monthly-next" type="button" aria-label="次のカードへ">›</button>
+      </div>
+      <div class="monthly-dots" id="monthly-dots" aria-label="カードを切り替え"></div>
+      <p class="monthly-hint">カードをタップすると大きく表示されます</p>
+    </section>
+
     <section class="order-section">
       <h2>問い合わせから完了までの流れ</h2>
       <div class="steps-grid">
@@ -80,35 +112,23 @@
           <p>封入・切手の貼り付けをし、お届け先住所、氏名を記入し、指定日にポスト投函。発送完了の連絡をもって全行程が完了となります</p>
         </div>
       </div>
-      <div class="order-cta">
+    </section>
+
+    <section class="pricing-section">
+      <h2>料金案内</h2>
+      <ul class="pricing-list">
+        <li class="pricing-main">メッセージカード・サンクスカード代筆<br /><span class="pricing-price">1枚 300円</span>（送料込み）</li>
+        <li>速達 ＋300円 ／ レターパックライト ＋430円</li>
+        <li>お支払いは銀行振り込みのみ</li>
+        <li>フォームでご希望をお伺いし、文面をすり合わせます</li>
+      </ul>
+      <div class="pricing-cta">
         <a class="btn btn-primary" href="contact.html">
           お問い合わせ・ご依頼
         </a>
-        <p class="price-note cta-note">普通郵送1枚300円（送料込み）<br />速達は＋300円・レターパックライト＋430円<br />フォームでご希望をお伺いし、文面をすり合わせます。<br />お支払いは銀行振り込みのみです</p>
       </div>
     </section>
 
-    <section class="gallery-section" aria-label="作品ギャラリー">
-      <div class="section-head">
-        <h2>作品ギャラリー</h2>
-        <p class="gallery-hint">ボタンを押すと作品が並びます</p>
-      </div>
-
-      <div class="gallery-switch" role="group" aria-label="作品カテゴリを選ぶ">
-        <button class="gallery-btn" type="button" data-group="thanks" aria-expanded="false" aria-controls="gallery-grid">
-          <span class="gallery-btn-title">サンクスカード</span>
-          <span class="gallery-btn-sub">全1作品</span>
-          <span class="gallery-btn-mark" aria-hidden="true"></span>
-        </button>
-        <button class="gallery-btn" type="button" data-group="message" aria-expanded="false" aria-controls="gallery-grid">
-          <span class="gallery-btn-title">メッセージカード</span>
-          <span class="gallery-btn-sub">全3作品</span>
-          <span class="gallery-btn-mark" aria-hidden="true"></span>
-        </button>
-      </div>
-
-      <div id="gallery-grid" class="gallery-grid" hidden></div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -129,7 +149,6 @@
     </div>
   </div>
 
-  <script src="works.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

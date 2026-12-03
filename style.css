@@ -1763,3 +1763,215 @@ h2::after {
     padding: 6px 12px 7px;
   }
 }
+
+/* ============================================================
+   2026-12-03 追加
+   - 「今月のカード」スライド
+   - 「料金案内」
+   ============================================================ */
+
+/* 背景イラストの上に置く、半透明の和紙パネル（流れのセクションと同じ質感） */
+.monthly-section,
+.pricing-section {
+  position: relative;
+  margin: 4px 0 24px;
+  padding: 40px clamp(18px, 3vw, 36px) 44px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  background-color: rgba(255, 252, 248, 0.86);
+  background-image: var(--tex-mottle), var(--tex-grain);
+  background-size: 640px 640px, 200px 200px;
+  box-shadow:
+    0 1px 1px rgba(42, 36, 32, 0.04),
+    0 26px 52px -36px rgba(76, 52, 86, 0.5);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------
+   今月のカード（横スライド）
+   ------------------------------------------------------------ */
+.monthly-slider {
+  position: relative;
+  width: min(100%, 720px);
+  margin: 26px auto 0;
+}
+
+.monthly-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+  /* スマホでスワイプできることを示す余白を出さない */
+  overflow-y: hidden;
+}
+
+.monthly-track::-webkit-scrollbar {
+  display: none;
+}
+
+.monthly-track:focus-visible {
+  outline: 2px solid rgba(180, 62, 51, 0.6);
+  outline-offset: 3px;
+}
+
+.monthly-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.monthly-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.monthly-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background-color: var(--washi-pale);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    var(--shadow-lift);
+}
+
+/* 左右の「‹ ›」ボタン */
+.monthly-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--washi-edge);
+  background: rgba(252, 249, 242, 0.94);
+  color: var(--ink);
+  font-family: "Shippori Mincho", serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.monthly-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.monthly-nav--prev {
+  left: -6px;
+}
+
+.monthly-nav--next {
+  right: -6px;
+}
+
+/* ドットインジケーター */
+.monthly-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.monthly-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 62, 51, 0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.monthly-dot.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.monthly-hint {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .monthly-section {
+    padding: 32px 16px 36px;
+  }
+
+  /* スマホではボタンを画像の内側に置いて、はみ出しを防ぐ */
+  .monthly-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .monthly-nav--prev {
+    left: 8px;
+  }
+
+  .monthly-nav--next {
+    right: 8px;
+  }
+}
+
+/* ------------------------------------------------------------
+   料金案内
+   ------------------------------------------------------------ */
+.pricing-list {
+  list-style: none;
+  width: min(100%, 560px);
+  margin: 26px auto 0;
+  padding: 0;
+  text-align: center;
+}
+
+.pricing-list li {
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+.pricing-list li + li {
+  margin-top: 6px;
+}
+
+.pricing-main {
+  font-family: "Shippori Mincho", serif;
+  font-size: 17px !important;
+  font-weight: 700;
+  line-height: 1.9 !important;
+  margin-bottom: 10px;
+}
+
+.pricing-price {
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.pricing-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
