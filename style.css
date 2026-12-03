@@ -2131,17 +2131,11 @@ h2::after {
    サンプル一覧の拡大表示
    ------------------------------------------------------------ */
 .lightbox--samples .lightbox-content {
-  width: auto;
-  min-width: min(320px, 100%);
-  max-width: min(680px, 100%);
+  max-width: 680px;
 }
 
-/* 写真の左右に余計な帯が出ないよう、写真の幅に合わせて中央に置く */
+/* 写真の周囲は和紙の台紙の色にして、切り取らずに全体を見せる */
 .lightbox--samples .lightbox-content img {
-  width: auto;
-  height: 68vh;
-  max-width: 100%;
-  margin: 0 auto;
   background-color: transparent;
 }
 
