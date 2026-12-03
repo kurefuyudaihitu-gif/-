@@ -2131,7 +2131,9 @@ h2::after {
    サンプル一覧の拡大表示
    ------------------------------------------------------------ */
 .lightbox--samples .lightbox-content {
-  max-width: 680px;
+  width: auto;
+  min-width: min(320px, 100%);
+  max-width: min(680px, 100%);
 }
 
 /* 写真の左右に余計な帯が出ないよう、写真の幅に合わせて中央に置く */
