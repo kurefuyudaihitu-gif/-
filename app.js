@@ -47,7 +47,6 @@ function createWorkCard(item) {
     <div class="work-body">
       ${tagMarkup(item)}
       <h3 class="work-title">${item.title}</h3>
-      <p class="work-desc">${item.description}</p>
     </div>
   `;
   card.addEventListener("click", () => openLightbox(item));
@@ -98,7 +97,8 @@ function openLightbox(item) {
   lightboxImg.alt = item.title;
   lightboxTag.textContent = item.categoryLabel;
   lightboxTitle.textContent = item.title;
-  lightboxDesc.innerHTML = item.description;
+  lightboxDesc.textContent = "";
+  lightboxDesc.hidden = true;
   lightbox.hidden = false;
 }
 

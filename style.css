@@ -979,11 +979,12 @@ h2::after {
    - 新メニュー「文章の添削・手直し」
    ============================================================ */
 
-/* お客様へのお知らせ：和紙の台紙に金茶の細い罫線 */
+/* お客様へのお知らせ：和紙の台紙に金茶の細い罫線
+   （2026-12-03 ヒーロー内から <main> の先頭へ移動） */
 .hero-notice {
   position: relative;
   width: min(100%, 560px);
-  margin: 2px auto 22px;
+  margin: 0 auto 26px;
   padding: 20px 24px 22px;
   background-color: var(--washi-pale);
   background-image: var(--tex-mottle), var(--tex-grain);
@@ -1159,7 +1160,7 @@ h2::after {
 
 @media (max-width: 760px) {
   .hero-notice {
-    margin-top: 2px;
+    margin-top: 0;
     padding: 18px 16px 20px;
   }
 
