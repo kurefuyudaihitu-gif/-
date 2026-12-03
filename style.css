@@ -2323,3 +2323,78 @@ body.is-lightbox-open {
     max-height: 50vh;
   }
 }
+
+/* ============================================================
+   2026-12-03 追加
+   - 「お問い合わせ・ご依頼」の下に「声の録音データ添付」ボタン
+   - 追加の録音データ専用ページ（voice.html）
+   ============================================================ */
+
+/* ヒーローと料金案内のボタンを、縦に2つすっきり並べる */
+.hero-actions,
+.pricing-cta {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 340px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions .btn,
+.pricing-cta .btn {
+  width: 100%;
+}
+
+/* 声の録音データ添付：主ボタンの下に添える、控えめな和紙のボタン */
+.btn-voice {
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background-color: rgba(252, 249, 242, 0.72);
+  background-image: var(--tex-grain);
+  background-size: 150px 150px;
+  border: 1px dashed rgba(42, 36, 32, 0.26);
+  box-shadow: none;
+}
+
+.btn-voice:hover {
+  color: var(--accent);
+  background-color: #fffdf8;
+  border-color: rgba(180, 62, 51, 0.55);
+  border-style: solid;
+  opacity: 1;
+}
+
+.btn-voice-icon {
+  flex: none;
+  margin-top: -1px;
+}
+
+/* 補足メモ：2〜3行の小さな入力欄 */
+.form-textarea--short {
+  min-height: 96px;
+}
+
+/* 音声ファイルが未選択・10MB超のときは、添付欄の枠を朱にする */
+.voice-attach.is-invalid {
+  border-color: rgba(180, 62, 51, 0.55);
+  background-color: rgba(180, 62, 51, 0.03);
+}
+
+@media (max-width: 480px) {
+  .hero-actions,
+  .pricing-cta {
+    width: 100%;
+    gap: 9px;
+  }
+
+  .btn-voice,
+  .hero-actions .btn-voice {
+    padding: 11px 16px;
+  }
+}

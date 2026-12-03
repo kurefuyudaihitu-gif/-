@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>声の録音データ添付（追加送信用）｜くれふゆ代筆</title>
+  <meta name="description" content="すでにお問い合わせ・ご依頼いただいた方へ。追加で送りたい声の録音データだけを、お名前と音声ファイルで送れるフォームです。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#fcf9f2" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero hero--compact">
+    <div class="container">
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+      <div class="brand-badge">追加の録音データ</div>
+      <h1 class="site-title">声の録音データ添付</h1>
+      <p class="order-lead">
+        すでにお問い合わせ・ご依頼いただいた方で、<br class="sp-only" />
+        追加で録音データだけを送りたい方のフォームです。<br />
+        お名前と音声ファイルだけで送れます。
+      </p>
+    </div>
+  </header>
+
+  <main class="container contact-main">
+    <div id="sent-notice" class="sent-notice" role="status" hidden>
+      <p>録音データを受け付けました。内容を確認のうえ、必要に応じてご連絡先へお返事いたします。</p>
+    </div>
+
+    <section class="contact-section" aria-label="声の録音データ添付フォーム">
+      <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="【くれふゆ代筆】追加の音声録音データ" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value="https://kurefuyudaihitu-gif.github.io/-/voice.html?sent=1" />
+
+        <!-- スパム対策用の非表示フィールド（人が見ることはありません） -->
+        <div class="honey" aria-hidden="true">
+          <label for="honey-field">この欄は記入しないでください</label>
+          <input id="honey-field" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="name">
+            お名前（ニックネーム可）<span class="req">必須</span>
+          </label>
+          <p class="form-hint">どなたからの追加データか照合するために使います。前回と同じお名前でお願いします。</p>
+          <input class="form-input" id="name" name="お名前" type="text" required
+            autocomplete="name" placeholder="例：くれふゆ ／ はな" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="contact">
+            ご連絡先（XのIDまたはメールアドレス）<span class="opt">任意</span>
+          </label>
+          <p class="form-hint">確認が必要な場合のご連絡に使います。前回と同じお名前の照合の助けにもなります。</p>
+          <input class="form-input" id="contact" name="ご連絡先" type="text"
+            autocomplete="off" inputmode="email" placeholder="例：@kurefuyu ／ kurefuyu@example.com" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="voice-file">
+            声の録音データ<span class="req">必須</span>
+          </label>
+          <p class="form-hint">
+            スマホのボイスメモなどで録音した音声ファイルをそのまま添付してください（10MBまで・m4a / mp3 / wav など対応）。
+          </p>
+          <div class="voice-attach" id="voice-attach">
+            <input class="voice-input" id="voice-file" name="attachment" type="file" required
+              accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm,.3gp" />
+            <label class="voice-pick" for="voice-file">
+              <svg class="voice-pick-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M9 20.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              音声ファイルを選ぶ
+            </label>
+            <div class="voice-file" id="voice-file-info" hidden>
+              <span class="voice-file-label">選択中：</span>
+              <span class="voice-file-name" id="voice-file-name"></span>
+              <span class="voice-file-size" id="voice-file-size"></span>
+              <button class="voice-clear" id="voice-clear" type="button">取り消す</button>
+            </div>
+            <p class="voice-error" id="voice-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="memo">
+            補足メモ<span class="opt">任意</span>
+          </label>
+          <p class="form-hint">必要な場合のみご記入ください。</p>
+          <textarea class="form-textarea form-textarea--short" id="memo" name="補足メモ" rows="3"
+            placeholder="例：2つ目の録音です。名前の読み方は「はな」です。"></textarea>
+        </div>
+
+        <div class="contact-submit">
+          <button class="btn btn-primary" type="submit">この録音データを送信する</button>
+          <p class="form-privacy">
+            添付いただいた音声は、ご依頼の文面づくりにのみ使用します。<br />
+            うまく送信できないときは、X（@kurefuyu）のDMへご連絡ください。
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <p class="contact-back">
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© くれふゆ（@kurefuyu）</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 送信後に ?sent=1 で戻ってきたら、完了メッセージを表示する */
+      var params = new URLSearchParams(window.location.search);
+      var notice = document.getElementById("sent-notice");
+      if (notice && params.get("sent") === "1") {
+        notice.hidden = false;
+        window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      }
+
+      /* 音声ファイルの添付：ファイル名とサイズを表示し、10MBを超えたら送信を止める */
+      var voiceInput = document.getElementById("voice-file");
+      if (voiceInput) {
+        var MAX_BYTES = 10 * 1024 * 1024;
+        var voiceForm = voiceInput.form;
+        var voiceAttach = document.getElementById("voice-attach");
+        var voiceInfo = document.getElementById("voice-file-info");
+        var voiceName = document.getElementById("voice-file-name");
+        var voiceSize = document.getElementById("voice-file-size");
+        var voiceClear = document.getElementById("voice-clear");
+        var voiceError = document.getElementById("voice-error");
+        var tooLarge = false;
+
+        var formatSize = function (bytes) {
+          if (bytes >= 1024 * 1024) {
+            return (Math.round((bytes / (1024 * 1024)) * 10) / 10) + "MB";
+          }
+          return Math.max(1, Math.round(bytes / 1024)) + "KB";
+        };
+
+        var showError = function (message) {
+          voiceError.textContent = message;
+          voiceError.hidden = false;
+          voiceAttach.classList.add("is-invalid");
+          voiceInput.setAttribute("aria-invalid", "true");
+        };
+
+        var hideError = function () {
+          voiceError.hidden = true;
+          voiceAttach.classList.remove("is-invalid");
+          voiceInput.removeAttribute("aria-invalid");
+        };
+
+        voiceInput.addEventListener("change", function () {
+          var file = voiceInput.files && voiceInput.files[0];
+          hideError();
+          tooLarge = false;
+          if (!file) {
+            voiceInfo.hidden = true;
+            return;
+          }
+          voiceName.textContent = file.name;
+          voiceSize.textContent = "（" + formatSize(file.size) + "）";
+          voiceInfo.hidden = false;
+          if (file.size > MAX_BYTES) {
+            tooLarge = true;
+            showError("このファイルは10MBを超えているため送信できません。10MB以内の音声ファイルを選び直してください。");
+          }
+        });
+
+        /* ファイル未選択のときは、ブラウザ標準の吹き出しではなく画面内の案内を出す */
+        voiceInput.addEventListener("invalid", function (event) {
+          event.preventDefault();
+          showError("声の録音データ（音声ファイル）を選んでください。");
+          voiceAttach.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+
+        voiceClear.addEventListener("click", function () {
+          voiceInput.value = "";
+          voiceInfo.hidden = true;
+          hideError();
+          tooLarge = false;
+          voiceInput.focus();
+        });
+
+        voiceForm.addEventListener("submit", function (event) {
+          var file = voiceInput.files && voiceInput.files[0];
+          if (!file) {
+            event.preventDefault();
+            showError("声の録音データ（音声ファイル）を選んでください。");
+            voiceAttach.scrollIntoView({ block: "center", behavior: "smooth" });
+            return;
+          }
+          if (tooLarge) {
+            event.preventDefault();
+            showError("このファイルは10MBを超えているため送信できません。10MB以内の音声ファイルを選び直してください。");
+            voiceInput.focus();
+            voiceAttach.scrollIntoView({ block: "center", behavior: "smooth" });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
