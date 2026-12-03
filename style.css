@@ -607,9 +607,33 @@ h2::after {
 
 .steps-grid {
   margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   gap: 18px;
+}
+
+/* PCでは上段3枚・下段2枚を均等幅で中央に並べる（5ステップ対応） */
+.steps-grid .step-card {
+  flex: 0 1 calc((100% - 36px) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .steps-grid .step-card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .steps-grid {
+    gap: 14px;
+  }
+
+  .steps-grid .step-card {
+    flex-basis: 100%;
+  }
 }
 
 /* 色紙を重ねたようなステップカード */
