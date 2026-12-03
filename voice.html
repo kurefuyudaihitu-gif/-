@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>声の録音データ添付（追加送信用）｜くれふゆ代筆</title>
-  <meta name="description" content="すでにお問い合わせ・ご依頼いただいた方へ。追加で送りたい声の録音データだけを、お名前と音声ファイルで送れるフォームです。" />
+  <title>音声データファイル添付（追加送信用）｜くれふゆ代筆</title>
+  <meta name="description" content="すでにお問い合わせ・ご依頼いただいた方へ。追加で送りたい音声データファイルだけを、お名前と音声ファイルで送れるフォームです。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
     <div class="container">
       <a class="back-link" href="index.html">← トップページに戻る</a>
       <div class="brand-badge">追加の録音データ</div>
-      <h1 class="site-title">声の録音データ添付</h1>
+      <h1 class="site-title">音声データファイル添付</h1>
       <p class="order-lead">
         すでにお問い合わせ・ご依頼いただいた方で、<br class="sp-only" />
         追加で録音データだけを送りたい方のフォームです。<br />
@@ -32,7 +32,7 @@
       <p>録音データを受け付けました。内容を確認のうえ、必要に応じてご連絡先へお返事いたします。</p>
     </div>
 
-    <section class="contact-section" aria-label="声の録音データ添付フォーム">
+    <section class="contact-section" aria-label="音声データファイル添付フォーム">
       <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_subject" value="【くれふゆ代筆】追加の音声録音データ" />
         <input type="hidden" name="_template" value="table" />
@@ -64,7 +64,7 @@
 
         <div class="form-field">
           <label class="form-label" for="voice-file">
-            声の録音データ<span class="req">必須</span>
+            音声データファイル<span class="req">必須</span>
           </label>
           <p class="form-hint">
             スマホのボイスメモなどで録音した音声ファイルをそのまま添付してください（10MBまで・m4a / mp3 / wav など対応）。
@@ -182,7 +182,7 @@
         /* ファイル未選択のときは、ブラウザ標準の吹き出しではなく画面内の案内を出す */
         voiceInput.addEventListener("invalid", function (event) {
           event.preventDefault();
-          showError("声の録音データ（音声ファイル）を選んでください。");
+          showError("音声データファイルを選んでください。");
           voiceAttach.scrollIntoView({ block: "center", behavior: "smooth" });
         });
 
@@ -198,7 +198,7 @@
           var file = voiceInput.files && voiceInput.files[0];
           if (!file) {
             event.preventDefault();
-            showError("声の録音データ（音声ファイル）を選んでください。");
+            showError("音声データファイルを選んでください。");
             voiceAttach.scrollIntoView({ block: "center", behavior: "smooth" });
             return;
           }
