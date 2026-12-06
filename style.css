@@ -2226,6 +2226,11 @@ h2::after {
   aspect-ratio: 4 / 3;
 }
 
+/* 3:2 の横長カードも、台紙に余白ができないよう写真の比率に合わせる */
+.sample-card--wide3x2 img {
+  aspect-ratio: 3 / 2;
+}
+
 .samples-actions {
   display: flex;
   flex-wrap: wrap;
