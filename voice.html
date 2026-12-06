@@ -34,7 +34,7 @@
 
     <section class="contact-section" aria-label="音声データファイル添付フォーム">
       <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="【くれふゆ代筆】追加の音声録音データ" />
+        <input type="hidden" name="_subject" value="🎙️【くれふゆHP音声添付】音声データが届きました" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://kurefuyudaihitu-gif.github.io/-/voice.html?sent=1" />
 
@@ -127,6 +127,34 @@
       if (notice && params.get("sent") === "1") {
         notice.hidden = false;
         window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      }
+
+      /* 送信するたびに件名へ「お名前・日時」を入れる。
+         毎回ちがう件名になるので、過去のメールと同じスレッドにまとまらず、
+         受信トレイで独立して並び、開く前にどなたからの音声かわかる。 */
+      var voicePageForm = document.querySelector(".contact-form");
+      if (voicePageForm) {
+        var tidy = function (value, max) {
+          var text = String(value || "")
+            .replace(/[\r\n\t]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (text.length > max) text = text.slice(0, max);
+          return text;
+        };
+        var nowStamp = function () {
+          var now = new Date();
+          var pad = function (num) { return (num < 10 ? "0" : "") + num; };
+          return (now.getMonth() + 1) + "/" + now.getDate() + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+        };
+        voicePageForm.addEventListener("submit", function () {
+          var subjectField = voicePageForm.querySelector('input[name="_subject"]');
+          if (!subjectField) return;
+          var nameField = document.getElementById("name");
+          var name = tidy(nameField && nameField.value, 20);
+          subjectField.value = "🎙️【くれふゆHP音声添付】" +
+            (name ? name + "様" : "お名前未記入") + "（" + nowStamp() + "）";
+        });
       }
 
       /* 音声ファイルの添付：ファイル名とサイズを表示し、10MBを超えたら送信を止める */

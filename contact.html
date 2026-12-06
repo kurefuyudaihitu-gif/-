@@ -33,7 +33,7 @@
 
     <section class="contact-section" aria-label="お問い合わせフォーム">
       <form class="contact-form" action="https://formsubmit.co/kurefuyu.daihitu@gmail.com" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="【くれふゆ代筆】新しいお問い合わせ・ご依頼" />
+        <input type="hidden" name="_subject" value="📩【くれふゆHPお問い合わせ】新しいご依頼が届きました" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://kurefuyudaihitu-gif.github.io/-/contact.html?sent=1" />
 
@@ -196,6 +196,39 @@
           target.focus();
         });
       });
+
+      /* 送信するたびに件名へ「お名前・用途・日時」を入れる。
+         毎回ちがう件名になるので、過去のメールと同じスレッドにまとまらず、
+         受信トレイで独立して並び、開く前に誰から何の用かわかる。 */
+      var contactFormEl = document.querySelector(".contact-form");
+      if (contactFormEl) {
+        var tidy = function (value, max, ellipsis) {
+          var text = String(value || "")
+            .replace(/[\r\n\t]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (text.length > max) {
+            text = text.slice(0, ellipsis ? max - 1 : max) + (ellipsis ? "…" : "");
+          }
+          return text;
+        };
+        var nowStamp = function () {
+          var now = new Date();
+          var pad = function (num) { return (num < 10 ? "0" : "") + num; };
+          return (now.getMonth() + 1) + "/" + now.getDate() + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+        };
+        contactFormEl.addEventListener("submit", function () {
+          var subjectField = contactFormEl.querySelector('input[name="_subject"]');
+          if (!subjectField) return;
+          var nameField = document.getElementById("name");
+          var purposeField = document.getElementById("purpose");
+          var name = tidy(nameField && nameField.value, 20, false);
+          var purpose = tidy(purposeField && purposeField.value, 24, true);
+          var label = (name ? name + "様" : "お名前未記入") + "（" +
+            (purpose ? purpose + "・" : "") + nowStamp() + "）";
+          subjectField.value = "📩【くれふゆHPお問い合わせ】" + label;
+        });
+      }
 
       /* 音声ファイルの添付：ファイル名とサイズを表示し、10MBを超えたら送信を止める */
       var voiceInput = document.getElementById("voice-file");
