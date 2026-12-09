@@ -3,7 +3,7 @@ window.KUREFUYU_WORKS = [
   {
     id: "card-01",
     category: "thanks",
-    categoryLabel: "サンクスカード",
+    categoryLabel: "グリーティングカード",
     title: "店舗・ショップ向け 感謝カード",
     description: "角丸カードに温かな筆文字風インクで<br />「ありがとうございます」を丁寧に。<br />小さなハートのワンポイント入り。",
     image: "images/card-01-thanks.jpg"
@@ -38,7 +38,7 @@ window.KUREFUYU_WORKS = [
 
 /* ジャンル一覧（page があるものは、トップページからジャンル別ページへ遷移） */
 window.KUREFUYU_GENRES = [
-  { category: "thanks", label: "サンクスカード" },
+  { category: "thanks", label: "グリーティングカード" },
   {
     category: "message",
     label: "メッセージ",
