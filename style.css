@@ -287,7 +287,7 @@ br.narrow-only {
 /* トップ見出し1行目が長くなったため、PC幅では1行に収まるサイズへ微調整（2026-12-09） */
 @media (min-width: 761px) {
   .hero:not(.hero--compact) .site-title {
-    font-size: 33px;
+    font-size: 32px;
   }
 }
 
