@@ -274,8 +274,8 @@ br.pc-only {
   text-wrap: balance;
 }
 
-/* 見出しの改行：PCは「手書き作成　メッセージカード／グリーティングカード」の2行、
-   スマホ幅は「手書き作成／メッセージカード／グリーティングカード」の3行（2026-12-09） */
+/* 見出しの改行：PCは「ヒアリング込みの手書き　メッセージカード／グリーティングカード」の2行、
+   スマホ幅は「ヒアリング込みの手書き／メッセージカード／グリーティングカード」の3行（2026-12-09） */
 .title-space {
   display: inline;
 }
@@ -284,7 +284,14 @@ br.narrow-only {
   display: none;
 }
 
-@media (max-width: 560px) {
+/* トップ見出し1行目が長くなったため、PC幅では1行に収まるサイズへ微調整（2026-12-09） */
+@media (min-width: 761px) {
+  .hero:not(.hero--compact) .site-title {
+    font-size: 33px;
+  }
+}
+
+@media (max-width: 760px) {
   .title-space {
     display: none;
   }
