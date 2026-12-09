@@ -426,7 +426,8 @@ br.narrow-only {
 
   .hero-inner .site-title {
     margin-top: 12px;
-    font-size: clamp(24px, 6.6vw, 28px);
+    /* 1行目「ヒアリング込みの手書き」（11文字）が幅320〜760pxでも折り返さないサイズ（2026-12-09） */
+    font-size: clamp(20px, 6.2vw, 27px);
     letter-spacing: 0.06em;
     line-height: 1.4;
   }
