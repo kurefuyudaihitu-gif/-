@@ -288,7 +288,7 @@ br.narrow-only {
    1行目「ヒアリング込みの手書き　メッセージカード」が折り返さないサイズへ微調整（2026-12-09） */
 @media (min-width: 761px) {
   .hero:not(.hero--compact) .site-title {
-    font-size: 32px;
+    font-size: 30px;
     text-wrap: wrap;
   }
 }
