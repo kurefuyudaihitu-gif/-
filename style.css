@@ -2261,6 +2261,11 @@ h2::after {
   aspect-ratio: 3 / 2;
 }
 
+/* 7:5（14×10cm）の横長カード */
+.sample-card--wide7x5 img {
+  aspect-ratio: 7 / 5;
+}
+
 .samples-actions {
   display: flex;
   flex-wrap: wrap;
