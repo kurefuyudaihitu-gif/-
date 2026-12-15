@@ -2266,6 +2266,11 @@ h2::after {
   aspect-ratio: 7 / 5;
 }
 
+/* 円形のカード（コースター型）は、台紙も正方形にして余白を作らない */
+.sample-card--square img {
+  aspect-ratio: 1 / 1;
+}
+
 .samples-actions {
   display: flex;
   flex-wrap: wrap;
