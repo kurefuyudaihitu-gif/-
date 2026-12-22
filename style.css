@@ -285,10 +285,12 @@ br.narrow-only {
 }
 
 /* トップ見出しは改行位置を固定しているため、PC幅では text-wrap:balance を外し、
-   1行目「ヒアリング込みの手書き　メッセージカード」が折り返さないサイズへ微調整（2026-12-09） */
+   1行目「ハンドメイド作家さん・クリエイターさん」（19文字）が折り返さないサイズへ微調整（2026-12-22） */
 @media (min-width: 761px) {
   .hero:not(.hero--compact) .site-title {
     font-size: 30px;
+    letter-spacing: 0.07em;
+    line-height: 1.38;
     text-wrap: wrap;
   }
 }
@@ -315,11 +317,10 @@ br.narrow-only {
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  line-height: 1.8;
+  line-height: 1.75;
   color: var(--muted);
   text-align: center;
-  text-wrap: balance;
-  word-break: auto-phrase;
+  text-wrap: wrap;
 }
 
 .site-subtitle {
@@ -437,6 +438,8 @@ br.narrow-only {
 
   .hero-inner {
     gap: 16px;
+    padding-left: clamp(12px, 3vw, 40px);
+    padding-right: clamp(12px, 3vw, 40px);
   }
 
   .hero-visual {
@@ -445,17 +448,18 @@ br.narrow-only {
 
   .hero-inner .site-title {
     margin-top: 12px;
-    /* 1行目「ハンドメイド作家・クリエイターの」（16文字）が幅561〜760pxでも折り返さないサイズ（2026-12-22） */
-    font-size: clamp(20px, 6.2vw, 27px);
-    letter-spacing: 0.06em;
-    line-height: 1.4;
+    /* 1行目「ハンドメイド作家さん・クリエイターさん」（19文字）が幅321〜760pxでも折り返さないサイズ（2026-12-22） */
+    font-size: clamp(11px, calc((94vw - 34px) / 20.7), 26px);
+    letter-spacing: 0.04em;
+    line-height: 1.42;
+    text-wrap: wrap;
   }
 
   .hero-subtitle {
     margin-bottom: 20px;
     font-size: 13.5px;
     letter-spacing: 0.06em;
-    line-height: 1.7;
+    line-height: 1.75;
   }
 
   .site-subtitle {
@@ -471,11 +475,9 @@ br.narrow-only {
   }
 }
 
-/* 幅560px以下のスマホ：3行見出しの1行目「ハンドメイド作家・クリエイターの」（16文字）が
-   折り返さないよう、文字サイズと字間を少し詰める（2026-12-22） */
+/* 幅560px以下のスマホ：小見出しの1行目が途中で折り返さないよう、字間を少し詰める（2026-12-22） */
 @media (max-width: 560px) {
-  .hero-inner .site-title {
-    font-size: clamp(15px, 4.7vw, 26px);
+  .hero-subtitle {
     letter-spacing: 0.04em;
   }
 }
