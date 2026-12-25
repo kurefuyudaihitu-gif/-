@@ -764,6 +764,10 @@ h2::after {
   margin-top: 10px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .order-cta {
   margin-top: 30px;
   display: flex;
