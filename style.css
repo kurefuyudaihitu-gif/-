@@ -760,6 +760,10 @@ h2::after {
   word-break: auto-phrase;
 }
 
+.steps-grid .step-card p + p {
+  margin-top: 10px;
+}
+
 .order-cta {
   margin-top: 30px;
   display: flex;
